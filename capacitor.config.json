@@ -1,0 +1,13 @@
+﻿{
+  "appId": "com.devillmy.fitguide",
+  "appName": "健身指南",
+  "webDir": "_build/web",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": true
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 自适应图标的背景层：橙色，与 App 主色一致。
+         前景是白色的哑铃（mipmap-*/ic_launcher_foreground.png），
+         所以这里必须是橙的，不能像 Capacitor 默认那样留白。 -->
+    <color name="ic_launcher_background">#FF4F00</color>
+</resources>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <title>健身指南</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#ff4f00" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="健身指南" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <link rel="stylesheet" href="app/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="topbar-title">健身<span>指南</span></div>
+      <button class="topbar-action" id="btn-all">全部 1324</button>
+    </header>
+
+    <main id="main">
+      <!-- 动作库 -->
+      <section class="view active" id="view-list">
+        <div class="search-wrap">
+          <div class="search-box">
+            <svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10.5 10.5L14 14" stroke-linecap="round"/></svg>
+            <input type="search" id="search" placeholder="搜索动作、器械、肌群…" autocomplete="off" autocorrect="off" spellcheck="false" />
+            <button class="search-clear" aria-label="清除">×</button>
+          </div>
+        </div>
+
+        <div class="chip-row" id="chips"></div>
+        <div class="chip-row wrap hidden" id="subchips"></div>
+        <div class="chip-row wrap hidden" id="patternchips"></div>
+
+        <div class="section-head">
+          <span class="section-title">动作</span>
+          <span class="section-count" id="count"></span>
+        </div>
+        <div id="list"></div>
+      </section>
+
+      <!-- 训练 -->
+      <section class="view" id="view-train">
+        <div id="train-body"></div>
+      </section>
+
+      <!-- 训练日 -->
+      <section class="view" id="view-day">
+        <div class="day-head">
+          <button class="day-back" id="day-back" aria-label="返回">
+            <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="day-head-info">
+            <div class="day-head-name" id="day-name"></div>
+            <div class="day-head-sub" id="day-sub"></div>
+          </div>
+        </div>
+        <div class="chip-row wrap" id="day-groups"></div>
+        <div id="day-sections"></div>
+        <div id="day-stretch"></div>
+        <!-- 常驻底栏。是 #view-day 的最后一个子节点，sticky 到底时回到流内位置，不遮内容 -->
+        <div class="day-action" id="day-checkin-bar">
+          <button class="checkin-btn" id="day-checkin">✓ 完成今天训练</button>
+        </div>
+      </section>
+
+      <!-- 打卡 -->
+      <section class="view" id="view-checkin">
+        <div id="checkin-body"></div>
+      </section>
+
+      <!-- 我的 -->
+      <section class="view" id="view-me">
+        <div id="me-body"></div>
+      </section>
+
+      <!-- 计划编辑 -->
+      <section class="view" id="view-plan">
+        <div class="day-head">
+          <button class="day-back" id="plan-back" aria-label="返回">
+            <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="day-head-info">
+            <div class="day-head-name" id="plan-name">编辑计划</div>
+            <div class="day-head-sub" id="plan-sub"></div>
+          </div>
+          <button class="plan-done" id="plan-done">完成</button>
+        </div>
+        <div id="plan-body"></div>
+      </section>
+    </main>
+
+    <nav class="tabbar">
+      <button class="tab active" data-view="list">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+        <span>动作库</span>
+      </button>
+      <button class="tab" data-view="train">
+        <svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11" stroke-linecap="round"/></svg>
+        <span>训练</span>
+      </button>
+      <button class="tab" data-view="checkin">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke-linecap="round"/><path d="M9 15l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>打卡</span>
+      </button>
+      <button class="tab" data-view="me">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5" stroke-linecap="round"/></svg>
+        <span>我的</span>
+      </button>
+    </nav>
+
+    <!-- 详情 / 通用弹层 -->
+    <div class="sheet-overlay" id="overlay"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-grab"></div>
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="sheet-title"></h2>
+        <button class="sheet-fav" id="sheet-fav" aria-label="收藏">
+          <svg viewBox="0 0 24 24"><path d="M12 20.5l-1.6-1.45C5.4 14.5 2.5 11.9 2.5 8.6 2.5 5.9 4.6 4 7.2 4c1.6 0 3.1.75 4.1 1.95C12.3 4.75 13.8 4 15.4 4c2.6 0 4.7 1.9 4.7 4.6 0 3.3-2.9 5.9-7.9 10.45z" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="sheet-close" aria-label="关闭">✕</button>
+      </div>
+      <div class="sheet-body" id="sheet-body"></div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="app/data.js"></script>
+  <script src="app/patterns.js"></script>
+  <script src="app/query.js"></script>
+  <script src="app/splits.js"></script>
+  <script src="app/store.js"></script>
+  <script src="app/ui.js"></script>
+  <script src="app/library.js"></script>
+  <script src="app/train.js"></script>
+  <script src="app/plan.js"></script>
+  <script src="app/checkin.js"></script>
+  <script src="app/me.js"></script>
+  <script src="app/app.js"></script>
+</body>
+</html>

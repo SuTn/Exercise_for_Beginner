@@ -1,0 +1,45 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+*.zip
+gradle-*.zip
+
+# Claude Code 本地设置
+.claude/
+
+# ── 依赖 ─────────────────────────────────────────
+# package.json / package-lock.json 要提交，锁版本
+node_modules/
+
+# ── 构建产物 ─────────────────────────────────────
+# Web 资源构建产物（由 build_mobile_web.js 生成）
+_build/
+
+# Capacitor 同步过来的 Web 资源副本（源在 _build/web，每次 cap sync 会覆盖）
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+
+# Android / Gradle 构建缓存
+android/build/
+android/app/build/
+android/.gradle/
+android/.cxx/
+android/local.properties
+android/capacitor-cordova-android-plugins/build/
+android/capacitor-cordova-android-plugins/src/main/libs/
+.gradle/
+
+# ── 安装包 ───────────────────────────────────────
+# APK 是构建产物：每改一点代码重新打一次就是新的 35 MB blob，
+# 进 git 会让历史无谓膨胀。分发给别人用 GitHub Releases 或直接传文件。
+# 本地要安装包时按 HOW-TO-VIEW-ON-PHONE.md 末尾的命令自己打，约 1 分钟。
+*.apk
+*.aab
+
+# ── 本地验证用的临时文件 ─────────────────────────
+_qa*.js
+_*.png
+_shots/
+_tmp_*/
+_syntax_check.js

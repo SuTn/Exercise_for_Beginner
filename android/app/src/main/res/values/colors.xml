@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 与 app/style.css 的设计 token 保持一致：主色 accent 是 ff4f00 -->
+    <color name="colorPrimary">#FF4F00</color>
+    <color name="colorPrimaryDark">#FF4F00</color>
+    <color name="colorAccent">#FF4F00</color>
+    <color name="bgSurface">#FFFFFF</color>
+    <color name="bgBase">#F4F4F5</color>
+    <color name="statusBar">#FFFFFF</color>
+</resources>
