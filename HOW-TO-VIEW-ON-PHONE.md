@@ -6,17 +6,17 @@
 
 ## 路线一：装成真正的 App（推荐，能离线）
 
-先跑 `npm install && npm run apk`，约 1 分钟，项目根目录就会出现 `fitguide.apk`（34.92 MB）。
+先跑 `npm install && npm run apk`，约 1 分钟，项目根目录就会出现 `fitguide.apk`（34.5 MB）。
 （它是构建产物，不在 git 仓库里 —— 每改一次代码就是新的一份 35 MB，不适合入库。）
 
 | 项目 | 值 |
 |---|---|
-| 大小 | 34.92 MB |
+| 大小 | 34.5 MB |
 | 要求 | Android 5.1（API 22）及以上 |
 | 应用名 | 健身指南 |
 | 包名 | `com.devillmy.fitguide` |
 | 版本 | 1.0（versionCode 1） |
-| SHA256 | `B6518D87B553DA4BC93C0C317BB3C5FBA635CFEF54C76219907BA58406043668` |
+| SHA256 | `358B540A435C942C42D18712A729282D84345DC70702A260C9E8905ABF73C560` |
 
 ### 怎么装到手机上
 
@@ -35,7 +35,7 @@
    会提示「禁止安装未知应用」→ 点「设置」→ 允许浏览器/文件管理安装 → 返回继续。
 
 > 服务器已经确认支持 `.apk` 的 MIME 类型（`application/vnd.android.package-archive`），
-> 下载完整性也校验过：34.92 MB，SHA256 与源文件一致。
+> 下载完整性也校验过：34.5 MB，SHA256 与源文件一致。
 
 #### 方式 B：数据线
 

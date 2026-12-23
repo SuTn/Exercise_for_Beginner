@@ -18,7 +18,7 @@
 [![Thumbnails](https://img.shields.io/badge/Thumbnails-1324-orange?style=flat-square)](images/)
 [![Chinese Names](https://img.shields.io/badge/Chinese%20Names-1318%20%28100%25%29-red?style=flat-square)](data/name_zh.json)
 [![Languages](https://img.shields.io/badge/Languages-10-green?style=flat-square)](#多语言说明)
-[![APK](https://img.shields.io/badge/Android%20APK-34.9%20MB%20%C2%B7%20offline-purple?style=flat-square)](#-手机-app)
+[![APK](https://img.shields.io/badge/Android%20APK-34.5%20MB%20%C2%B7%20offline-purple?style=flat-square)](#-手机-app)
 [![License](https://img.shields.io/badge/License-MIT%20%2B%20media%20terms-blue?style=flat-square)](LICENSE)
 
 </div>
@@ -61,7 +61,7 @@ node serve.js          # 起在 8080
 
 其实**不用服务器也能看**：直接双击 `index.html` 就行 —— 它把 1324 条数据内嵌在文件里（15.5 MB，所以加载略慢），只额外引用 `data/name_zh.js` 和 `images/`、`videos/`。
 
-**想装到手机上？** 用 `npm run apk` 自己打一个 APK（34.9 MB，完全离线，约 1 分钟）。见 [手机 App](#-手机-app)。
+**想装到手机上？** 用 `npm run apk` 自己打一个 APK（34.5 MB，完全离线，约 1 分钟）。见 [手机 App](#-手机-app)。
 
 ---
 
@@ -101,7 +101,7 @@ node serve.js          # 起在 8080
 ### APK 特点
 
 - **完全离线** —— 1324 个动作 + 1324 段演示视频都打进包里，飞行模式也能用
-- **体积优化** —— 动图从 GIF 转成 H.264 MP4，视频部分 122.78 MB → 17.49 MB（14.2%），整个 APK 34.92 MB
+- **体积优化** —— 动图从 GIF 转成 H.264 MP4，视频部分 122.78 MB → 17.49 MB（14.2%），整个 APK 34.5 MB
 - **返回键正确** —— 详情页按返回是关详情，不会退出 App
 - **要求** —— Android 5.1（API 22）以上，targetSdk 34
 
@@ -441,7 +441,7 @@ node build_zh.js
 | 中文动作名 | ❌ | ✅ 1,318 条，100% 覆盖 |
 | `data/patterns.json` | ❌ | ✅ 38 种动作模式 + 肌肉束标签 |
 | 手机 App（`app/` + `app.html`） | ❌ | ✅ 动作库 / 训练 / 打卡 / 我的 |
-| Android APK | ❌ | ✅ 完全离线，34.9 MB |
+| Android APK | ❌ | ✅ 完全离线，34.5 MB |
 | 原始 `exercises.json` 记录 | ✅ 1,324 条 | ✅ 1,324 条，内容未改 |
 
 `index.html` 相对原版只改动了 4 处：`sled 45в°` 的 `в°` 笔误改成 `°`（西里尔字母误入）。数据一条没增删。

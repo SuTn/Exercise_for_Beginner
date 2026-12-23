@@ -337,7 +337,7 @@ exercises-dataset-zh/
 - `npm i -D @capacitor/cli @capacitor/core @capacitor/android`
 - `npx cap add android` → `npx cap sync` → Android Studio 或 `gradlew assembleDebug`
 - **媒体全部打包**：GIF 先转 H.264 MP4（122.78 MB → 17.49 MB），再连缩略图一起塞进 APK，
-  安装包最终 **34.92 MB**，实现完全离线
+  安装包最终 **34.5 MB**，实现完全离线
 - 前置依赖：需安装 Android SDK（platform-tools、build-tools、platform 34+）与 JDK 17
 - 三个构建脚本（都在项目根目录）：
   - `build_mobile_media.js` — GIF → MP4（ffmpeg，`-crf 20 -preset slow`，`-an` 无音轨）
@@ -415,7 +415,7 @@ exercises-dataset-zh/
 
 | 文件 | 说明 |
 |---|---|
-| `fitguide.apk` | **34.92 MB**，Android 安装包，完全离线可用 |
+| `fitguide.apk` | **34.5 MB**，Android 安装包，完全离线可用 |
 | `app.html` | 手机版入口（PWA 与 APK 共用同一份代码） |
 | `HOW-TO-VIEW-ON-PHONE.md` | 手机上怎么打开：APK 三种安装方式 + 浏览器局域网访问 + 重新打包步骤 |
 | `manifest.webmanifest` / `sw.js` / `icons/` | PWA 三件套，决定「添加到主屏幕」后的表现 |
