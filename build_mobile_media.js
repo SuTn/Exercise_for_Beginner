@@ -27,21 +27,7 @@ const CRF = '20';
 const PRESET = 'slow';
 const WORKERS = Math.min(8, require('os').cpus().length || 4);
 
-const FFMPEG = process.env.FFMPEG_PATH || findFfmpeg();
-
-function findFfmpeg() {
-  const candidates = [
-    'ffmpeg',
-    'D:\\software\\ffmpeg-7.1.1-full_build\\bin\\ffmpeg.exe',
-  ];
-  for (const c of candidates) {
-    try {
-      if (c.includes(path.sep) && !fs.existsSync(c)) continue;
-      return c;
-    } catch (_) { /* ignore */ }
-  }
-  return 'ffmpeg';
-}
+const FFMPEG = require('./find_ffmpeg').findFfmpeg();
 
 function convert(src, out) {
   return new Promise((resolve, reject) => {

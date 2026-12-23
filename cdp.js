@@ -12,8 +12,41 @@ const http = require('http');
 const path = require('path');
 const { spawn } = require('child_process');
 
-const CHROME = process.env.CHROME_PATH ||
-  'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe';
+// Chrome 路径：优先 CHROME_PATH，然后按平台常见安装位置找。
+// 这只是个开发期辅助脚本（在真 Chrome 里跑页面、截图），不参与构建，
+// 找不到 Chrome 时给出提示即可。
+function findChrome() {
+  if (process.env.CHROME_PATH) return process.env.CHROME_PATH;
+  const candidates =
+    process.platform === 'win32'
+      ? [
+          'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+          'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+          path.join(process.env.LOCALAPPDATA || '', 'Google', 'Chrome', 'Application', 'chrome.exe'),
+          // Edge 走同一套 CDP 协议，可以当备用
+          'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+          'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+        ]
+      : process.platform === 'darwin'
+        ? [
+            '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+            '/Applications/Chromium.app/Contents/MacOS/Chromium',
+          ]
+        : ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'];
+  for (const c of candidates) {
+    try {
+      if (c && fs.existsSync(c)) return c;
+    } catch (_) {
+      /* ignore */
+    }
+  }
+  console.error('找不到 Chrome。用 CHROME_PATH 指定：');
+  console.error('  Windows   set CHROME_PATH=C:\\path\\to\\chrome.exe');
+  console.error('  macOS     export CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"');
+  process.exit(1);
+}
+
+const CHROME = findChrome();
 const PORT = Number(process.env.CDP_PORT) || 9333;
 
 function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }

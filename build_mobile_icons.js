@@ -22,8 +22,7 @@ const RES = path.join(ROOT, 'android', 'app', 'src', 'main', 'res');
 const SRC_ICON = path.join(ROOT, 'icons', 'icon-512.png');
 const SRC_GLYPH = path.join(ROOT, 'icons', 'icon-glyph-512.png');
 
-const FFMPEG = process.env.FFMPEG_PATH ||
-  'D:\\software\\ffmpeg-7.1.1-full_build\\bin\\ffmpeg.exe';
+const FFMPEG = require('./find_ffmpeg').findFfmpeg();
 
 const ACCENT = '0xff4f00';
 
